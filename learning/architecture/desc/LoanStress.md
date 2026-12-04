@@ -298,3 +298,27 @@ Credit risk/model teams, finance (allowance and close), regulatory reporting, au
 - Your related files: **CECL & CCAR Loan Stress - Interview Scripts**, **BFSI Terminology From My Resume**, **Credit Risk Domain Q&A**
 
 > **Final Tip:** Always connect the regulation to your engineering: *"CECL and CCAR both need the same loan-level data and loss engine, so my job was making that engine accurate, scalable, reproducible and auditable."* That one sentence turns a domain explanation into a principal-engineer answer.
+
+
+
+---
+>The platform supports two connected regulatory and financial-reporting obligations of a large US bank.
+
+CECL (ASC 326) is the US GAAP accounting standard that requires the bank to record, from the day a loan is originated, an allowance for the credit losses expected over its entire life, using historical experience, current conditions and reasonable and supportable forecasts of the economy. It replaced the older incurred-loss model, under which a loss was recognised only when it was probable that it had already occurred.
+
+CCAR is the Federal Reserve's annual capital adequacy review of large bank holding companies: the bank must project its losses, revenue and capital over nine quarters under severe economic scenarios prescribed by the Fed and demonstrate it would still remain adequately capitalised and able to keep lending.
+
+The two are linked: the same loan-level data and credit-loss models feed both the CECL allowance (the expected-loss estimate under the bank's own forecast) and the stress projections (losses and provisions under the Fed's severe scenario), and under CCAR CECL's front-loaded allowance builds directly affect projected earnings and capital.
+
+Our platform's backend microservices ingest and validate the loan data, manage scenarios and parameters, run the loss calculations at scale, and store auditable, reproducible results for finance, risk and regulatory reporting.
+
+
+>ఈ ప్లాట్‌ఫారమ్ ఒక పెద్ద US బ్యాంకు యొక్క రెండు అనుసంధానిత నియంత్రణ మరియు ఆర్థిక-నివేదన బాధ్యతలకు మద్దతు ఇస్తుంది. CECL (ASC 326) అనేది US GAAP అకౌంటింగ్ ప్రమాణం.
+
+ఇది, చారిత్రక అనుభవం, ప్రస్తుత పరిస్థితులు మరియు ఆర్థిక వ్యవస్థ యొక్క సహేతుకమైన మరియు సమర్థనీయమైన అంచనాలను ఉపయోగించి, ఒక రుణం మంజూరైన రోజు నుండే, దాని మొత్తం జీవితకాలంలో ఆశించిన రుణ నష్టాల కోసం బ్యాంకు ఒక కేటాయింపును నమోదు చేయాలని నిర్దేశిస్తుంది. ఇది పాత 'సంభవించిన-నష్టం' నమూనా స్థానంలో వచ్చింది, దాని ప్రకారం నష్టం అప్పటికే సంభవించిందని సంభావ్యత ఉన్నప్పుడు మాత్రమే గుర్తించబడేది.
+
+CCAR అనేది పెద్ద బ్యాంక్ హోల్డింగ్ కంపెనీల కోసం ఫెడరల్ రిజర్వ్ చేసే వార్షిక మూలధన పర్యాప్తత సమీక్ష: ఫెడ్ సూచించిన తీవ్రమైన ఆర్థిక పరిస్థితులలో బ్యాంకు తొమ్మిది త్రైమాసికాలకు తన నష్టాలు, రాబడి మరియు మూలధనాన్ని అంచనా వేయాలి మరియు అప్పటికీ అది తగినంత మూలధనంతో ఉంటుందని, రుణాలు ఇవ్వడం కొనసాగించగలదని నిరూపించాలి.
+
+ఈ రెండూ అనుసంధానించబడి ఉన్నాయి: అవే రుణ-స్థాయి డేటా మరియు రుణ-నష్ట నమూనాలు CECL కేటాయింపు (బ్యాంకు సొంత అంచనా ప్రకారం ఆశించిన-నష్టం అంచనా) మరియు ఒత్తిడి అంచనాలు (ఫెడ్ యొక్క తీవ్రమైన పరిస్థితిలో నష్టాలు మరియు కేటాయింపులు) రెండింటికీ ఉపయోగపడతాయి, మరియు CCAR కింద CECL యొక్క ముందుగానే కేటాయించబడిన కేటాయింపులు అంచనా వేసిన ఆదాయాలు మరియు మూలధనాన్ని నేరుగా ప్రభావితం చేస్తాయి.
+
+మా ప్లాట్‌ఫారమ్ యొక్క బ్యాకెండ్ మైక్రోసర్వీసులు రుణ డేటాను స్వీకరించి, ధృవీకరిస్తాయి, దృశ్యాలు మరియు పారామితులను నిర్వహిస్తాయి, పెద్ద ఎత్తున నష్ట గణనలను అమలు చేస్తాయి, మరియు ఫైనాన్స్, రిస్క్ మరియు రెగ్యులేటరీ రిపోర్టింగ్ కోసం ఆడిట్ చేయదగిన, పునరుత్పత్తి చేయగల ఫలితాలను నిల్వ చేస్తాయి.
