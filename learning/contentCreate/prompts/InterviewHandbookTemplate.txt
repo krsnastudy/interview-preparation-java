@@ -377,6 +377,12 @@ Write the exact answer a senior Java developer can speak during an interview in 
 
 ---------------------------------------------------------
 
+## 🚀 Create a cheat sheet for Interview Preparation
+
+Create a cheat sheet with the exact answer a senior Java developer can speak during an interview in 30–60 seconds by reading and revising this.
+
+---------------------------------------------------------
+
 ## Useful Resources information
 
 Provide top useful resources links to go through and learn.
