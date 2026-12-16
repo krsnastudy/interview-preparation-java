@@ -31,3 +31,62 @@ This is a useful first extraction when notification delivery has a clear boundar
 ## Interview-ready answer
 
 > “I’d start by understanding the business goal and mapping the monolith’s workflows, dependencies, and data ownership. Then I’d choose a cohesive capability with a clear boundary and define its API or event contract. I’d build it as an independently deployable Spring Boot service, with its own operational configuration, health checks, security, metrics, and tracing. I’d use a Strangler Fig approach so the monolith and new service coexist while a façade routes traffic gradually. I’d validate data and behavior, release with a canary, and keep rollback available. Once the new service is stable and legacy dependencies are removed, I’d decommission that old functionality and move to the next capability.”
+
+Here’s the Strangler Fig workflow using **order notifications** as the capability being migrated:
+
+```mermaid
+flowchart LR
+    Client[Client / Monolith workflow] --> Facade[Gateway / routing facade]
+
+    Facade --> Router{Route by capability}
+    Router -->|Not migrated| Monolith[Monolith]
+    Router -->|Notifications migrated| Service[Spring Boot Notification Service]
+
+    Monolith --> LegacyDB[(Monolith database)]
+    Service --> ServiceDB[(Notification data)]
+
+    Service --> Monitor[Monitor errors, latency, delivery]
+    Monitor --> Decision{Stable at current traffic?}
+
+    Decision -->|No| Rollback[Route notifications back to monolith]
+    Rollback --> Monolith
+
+    Decision -->|Yes| Increase[Increase traffic to new service]
+    Increase --> Facade
+
+    Increase --> Complete{All notification traffic migrated?}
+    Complete -->|No| Monitor
+    Complete -->|Yes| Retire[Remove old notification code]
+```
+
+**How to read it:**
+
+1. At first, the façade sends all requests to the monolith.
+2. When the notification service is ready, the façade sends notification requests to it. Other functionality still goes to the monolith.
+3. You monitor the new route and increase its traffic gradually. If problems appear, route notifications back to the monolith.
+4. Once the new service handles all notification traffic reliably, remove the old notification code.
+
+The key idea is that the monolith and service run side by side during migration, while the façade controls which one handles each capability.
+
+```text
+Client
+  |
+  v
+Routing Facade
+  |----------------------|
+  v                      v
+Monolith            Spring Boot Service
+(other features)    (migrated feature)
+                         |
+                         v
+                      Monitor
+                         |
+             Increase traffic gradually
+                         |
+             Roll back if problems occur
+                         |
+           When stable, remove old code
+```
+
+The facade sends **unmigrated features** to the monolith and the **migrated feature** to the Spring Boot service.
+
