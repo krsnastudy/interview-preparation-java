@@ -24,3 +24,9 @@ Use InterviewHandbook.md as a starting point for one topic at a time:
 4. Remove sections that genuinely don’t apply, and replace the example resource links with useful links for that topic.
 For SRE, a focused topic works better than trying to cover all of Site Reliability Engineering at once. 
 For example, make the handbook about SLOs, SLIs, and error budgets.
+
+/*************************/
+Gemini -- Example Prompts to Test It
+"Create an InterviewHandbook on Java Virtual Threads and Structured Concurrency"
+"Generate an interview handbook for Spring Boot Distributed Transactions (Saga & Outbox Pattern)"
+"Create an InterviewHandbook for JVM Garbage Collectors (G1GC vs ZGC)"
