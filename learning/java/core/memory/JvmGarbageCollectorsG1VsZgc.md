@@ -8,7 +8,7 @@
 | Java and Spring versions | Java 11, 17, 21 (25 noted); Spring Boot 2.x on Java 11, Spring Boot 3.x needs Java 17+ |
 | Prerequisites | JVM memory areas (heap, stack, metaspace), object lifecycle, reference types |
 | Related topics | JVM memory tuning, containers and JVM sizing, Micrometer and Prometheus, Virtual Threads |
-| Last reviewed | [date] |
+| Last reviewed | 29-Dec-2026 |
 | Tags | jvm, gc, g1, zgc, latency, throughput, performance, tuning |
 
 Garbage collection decides how your service trades throughput, latency and memory. A senior engineer is expected to read GC logs, pick a collector with evidence, and explain the trade-off in business terms (p99 SLA, cost per node).

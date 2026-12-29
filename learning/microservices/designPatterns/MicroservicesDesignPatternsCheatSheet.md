@@ -8,7 +8,7 @@
 | Java and Spring versions | Java 11 (notes for 17 and 21); Spring Boot 2.7 with Spring Cloud 2021.0.x, and Boot 3.x with Spring Cloud 2022.0.x or later (verify the release train for your Boot version) |
 | Prerequisites | REST and messaging basics, Spring Boot, relational transactions, Kafka basics |
 | Related topics | Saga and Outbox deep dive, Resilience4j, Kafka delivery semantics, API gateway and service mesh, DDD |
-| Last reviewed | [date] |
+| Last reviewed | 29-Dec-2026 |
 | Tags | microservices, patterns, saga, outbox, cqrs, circuit-breaker, api-gateway, resilience |
 
 Microservices split one system into independently deployable services, and every split creates a new problem (data consistency, failure handling, discovery, observability). Each pattern in this handbook is a named answer to one of those problems, along with the trade-off it costs.
