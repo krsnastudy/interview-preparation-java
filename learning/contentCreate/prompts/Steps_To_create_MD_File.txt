@@ -1,32 +1,80 @@
-Step 1: Attach First the in InterviewHandbookTemplate.txt in any of your GPT.
+STEPS TO CREATE A TOPIC HANDBOOK (.md) USING InterviewHandbookTemplate_v3.md
+=========================================================================
 
-Step 2: Create a template "Your_Own_Template_Name" by using InterviewHandbookTemplate.txt file
-Eg: Create a template "InterviewHandbook" by using InterviewHandbookTemplate.txt file.
+Works in any chat assistant that accepts file attachments (ChatGPT, Gemini, Claude).
+The template lives only inside that chat window. In a new chat, repeat Steps 1 and 2.
 
-Step 3: A template InterviewHandbook will be created for that chat window only.
 
-Step 4: how to use it for a concept you want to prepare
-Eg: Use InterviewHandbook
-Topic: <Spring Security OAuth2>
+ONE-TIME SETUP (per chat)
+-------------------------
 
-It will generate a professional Markdown (.md) handbook following the structure we've defined.
+Step 1: Attach InterviewHandbookTemplate_v3.md to the chat.
 
-Step 5: Create a *.md and copy from GPT and paste. Open in IntelliJ IDE.
+Step 2: Name the template. Send:
+
+    Create a template "InterviewHandbook" using InterviewHandbookTemplate_v3.md
+
+Step 3: The assistant replies that the template "InterviewHandbook" is ready for this chat.
+        It does not generate a handbook yet.
+
+
+FOR EVERY TOPIC
+---------------
+
+Step 4: Request a topic. Send:
+
+    Use InterviewHandbook
+    Topic: Spring Security OAuth2
+
+    Optional lines:
+    Output: split                 -> two files: <Topic>_Handbook.md and <Topic>_QA_Bank.md
+    Context: <your context>       -> overrides the "My Context" block for this topic only
+
+Step 5: The assistant replies with:
+        - a line "File: <Topic_Name>.md"
+        - the whole handbook inside one code block (Part 1 core handbook + Part 2 Q&A bank)
+        - two lines at the end: the scope it chose, and three suggested next topics
+
+Step 6: Click "Copy" on the code block, create a file with the suggested name (*.md),
+        paste, save, and open it in IntelliJ IDE.
+        (With "Output: split" repeat this for each of the two files.)
+
+Step 7: Quick review before you trust it:
+        - Search the file for "(verify)" and check those lines in official documentation.
+        - Open every link; replace any that do not work.
+        - Fill in the [my number] placeholders in "My Project Story" with your real project numbers.
 
 Reference: https://github.com/krsnastudy/interview-preparation-java/tree/master/learning
 
-/*************************/
 
-Use InterviewHandbook.md as a starting point for one topic at a time:
-1. Make a copy of the file.
-2. Replace [Topic Name] and other bracketed prompts with your topic and details.
-3. Replace the sample code and diagrams with examples that fit.
-4. Remove sections that genuinely don’t apply, and replace the example resource links with useful links for that topic.
-For SRE, a focused topic works better than trying to cover all of Site Reliability Engineering at once. 
-For example, make the handbook about SLOs, SLIs, and error budgets.
+TIPS
+----
 
-/*************************/
-Gemini -- Example Prompts to Test It
-"Create an InterviewHandbook on Java Virtual Threads and Structured Concurrency"
-"Generate an interview handbook for Spring Boot Distributed Transactions (Saga & Outbox Pattern)"
-"Create an InterviewHandbook for JVM Garbage Collectors (G1GC vs ZGC)"
+1. One focused topic per request works better than a whole field.
+   For SRE, ask for "SLIs, SLOs and Error Budgets" rather than all of Site Reliability Engineering.
+   If you give a broad topic, the assistant narrows it for you, states the scope at the top,
+   and suggests the remaining sub-topics as follow-ons.
+
+2. To change the template (add a section, change a page limit), either:
+   - tell the assistant in the same chat, for example: "Update InterviewHandbook: add a Cost Considerations section", or
+   - edit InterviewHandbookTemplate_v3.md and attach the new copy to a new chat (Steps 1 and 2 again).
+
+3. Update the "My Context" block inside the template file once (experience, domain, stack),
+   so project stories and examples fit you for every topic.
+
+4. For Word or PDF, follow the pandoc steps at the end of the template file.
+   Fonts and sizes are applied at conversion time, not inside the .md file.
+
+
+EXAMPLE PROMPTS TO TEST IT
+--------------------------
+
+    Use InterviewHandbook
+    Topic: Java Virtual Threads and Structured Concurrency
+
+    Use InterviewHandbook
+    Topic: Spring Boot Distributed Transactions (Saga and Outbox Pattern)
+
+    Use InterviewHandbook
+    Topic: JVM Garbage Collectors (G1GC vs ZGC)
+    Output: split
